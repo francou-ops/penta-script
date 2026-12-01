@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import BannerPrincipal from '../components/BannerPrincipal.jsx'
 import ListaRutas from '../components/ListaRutas.jsx'
+import Clima from '../components/Clima.jsx'
 import LuzDelDia from '../components/LuzDelDia.jsx'
 import { API_URL } from '../api.js'
 
@@ -38,6 +39,7 @@ export default function Inicio() {
       {error && <p className="estado estado-inicio error" role="alert">{error}</p>}
       {!cargando && !error && <ListaRutas rutas={rutas.slice(0, 3)} />}
 
+      <Clima />
       <LuzDelDia />
 
       <p>

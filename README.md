@@ -18,7 +18,7 @@ Página web informativa sobre rutas y emprendimientos de turismo sustentable en 
 - JavaScript (widget de clima con API Open-Meteo)
 - React con Vite y React Router (aplicación en la carpeta `app`)
 - json-server 0.17.4 (API propia en local)
-- API externa: Open-Meteo Forecast API.
+- Integraciones externas: clima y luz del día con Open-Meteo Forecast API.
 
 ## Cómo ejecutar el proyecto
 
@@ -36,7 +36,7 @@ git clone https://github.com/francou-ops/penta-script.git
 
 | Página | Dirección | Contenido |
 |--------|-----------|-----------|
-| Inicio | `#/` | Tres rutas destacadas |
+| Inicio | `#/` | Tres rutas destacadas, clima y luz del día |
 | Rutas | `#/rutas` | Las nueve rutas con filtro por dificultad |
 | Detalle | `#/rutas/:id` | Datos de la ruta y sus reseñas |
 | Emprendimientos | `#/emprendimientos` | Emprendimientos con filtro por comuna |
@@ -254,7 +254,27 @@ git restore app/db.json
 
 GitHub Pages no ejecuta json-server, así que la API solo funciona en local.
 
-### API pública externa
+### APIs públicas externas
+
+Inicio de React muestra el clima y la luz del día del sector del volcán Villarrica.
+Cada componente hace su propia consulta con `fetch` dentro de `useEffect` y tiene
+estados independientes de carga y error. Si falla una consulta, las demás partes
+de la vista siguen disponibles. Ambas integraciones funcionan en local y en la
+versión publicada, sin claves de API y con un enlace visible a la fuente.
+
+**Clima**
+
+| Dato | Valor |
+|---|---|
+| Nombre | Open-Meteo Forecast API (clima actual) |
+| URL base | `https://api.open-meteo.com/v1/` |
+| Endpoint | `/forecast?latitude=-39.42&longitude=-71.93&current=temperature_2m,wind_speed_10m,weather_code&temperature_unit=celsius&wind_speed_unit=kmh&timezone=America/Santiago&forecast_days=1` |
+| Requiere autenticación | No |
+| Vista y componente | Inicio, `Clima.jsx` |
+| Datos mostrados | Temperatura en °C, viento en km/h y descripción del cielo según el código WMO. |
+| Para qué le sirve al usuario | Consultar las condiciones del sector antes de preparar su recorrido. |
+
+**Luz del día**
 
 | Dato | Valor |
 |---|---|
